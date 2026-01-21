@@ -1,0 +1,349 @@
+{
+  "profiles": [
+    {
+      "id": "artikel_stammdaten",
+      "group": "Artikel",
+      "name": "Artikelstammdaten (dbo.tArtikel)",
+      "default_filename": "artikelstammdaten.csv",
+      "mode": "builder",
+      "force_base": "dbo.tArtikel",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tHersteller"],
+          "alias": "h",
+          "left_alias": "b",
+          "left_col_candidates": ["kHersteller"],
+          "right_col_candidates": ["kHersteller"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tWarengruppe"],
+          "alias": "w",
+          "left_alias": "b",
+          "left_col_candidates": ["kWarengruppe"],
+          "right_col_candidates": ["kWarengruppe"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tlagerbestand"],
+          "alias": "lb",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        }
+      ]
+    },
+
+    {
+      "id": "artikel_beschreibungen",
+      "group": "Artikel",
+      "name": "Artikelbeschreibungen (dbo.tArtikelBeschreibung)",
+      "default_filename": "artikel_beschreibungen.csv",
+      "mode": "builder",
+      "force_base": "dbo.tArtikelBeschreibung",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        }
+      ]
+    },
+
+    {
+      "id": "artikel_attribute",
+      "group": "Artikel",
+      "name": "Artikelattribute (dbo.tArtikelAttribut)",
+      "default_filename": "artikel_attribute.csv",
+      "mode": "builder",
+      "force_base": "dbo.tArtikelAttribut",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        }
+      ]
+    },
+
+    {
+      "id": "artikel_merkmale",
+      "group": "Artikel",
+      "name": "Artikelmerkmale (dbo.tArtikelMerkmal)",
+      "default_filename": "artikel_merkmale.csv",
+      "mode": "builder",
+      "force_base": "dbo.tArtikelMerkmal",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tMerkmal"],
+          "alias": "m",
+          "left_alias": "b",
+          "left_col_candidates": ["kMerkmal"],
+          "right_col_candidates": ["kMerkmal"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tMerkmalWert"],
+          "alias": "mw",
+          "left_alias": "b",
+          "left_col_candidates": ["kMerkmalWert"],
+          "right_col_candidates": ["kMerkmalWert"]
+        }
+      ]
+    },
+
+    {
+      "id": "lagerbestand_gesamt",
+      "group": "Lager",
+      "name": "Lagerbestand gesamt (dbo.tlagerbestand)",
+      "default_filename": "lagerbestand_gesamt.csv",
+      "mode": "builder",
+      "force_base": "dbo.tlagerbestand",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        }
+      ]
+    },
+
+    {
+      "id": "lagerbestand_pro_lager",
+      "group": "Lager",
+      "name": "Lagerbestand pro Lager (dbo.tlagerbestandProLagerLagerartikel)",
+      "default_filename": "lagerbestand_pro_lager.csv",
+      "mode": "builder",
+      "force_base": "dbo.tlagerbestandProLagerLagerartikel",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tWarenLager"],
+          "alias": "wl",
+          "left_alias": "b",
+          "left_col_candidates": ["kWarenlager"],
+          "right_col_candidates": ["kWarenLager", "kWarenlager"]
+        }
+      ]
+    },
+
+    {
+      "id": "kategorien",
+      "group": "Kategorien",
+      "name": "Kategorien (dbo.tkategorie)",
+      "default_filename": "kategorien.csv",
+      "mode": "builder",
+      "force_base": "dbo.tkategorie",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tKategorieSprache"],
+          "alias": "ks",
+          "left_alias": "b",
+          "left_col_candidates": ["kKategorie"],
+          "right_col_candidates": ["kKategorie"]
+        }
+      ]
+    },
+
+    {
+      "id": "artikel_kategorien",
+      "group": "Kategorien",
+      "name": "Artikel ↔ Kategorien (dbo.tkategorieartikel)",
+      "default_filename": "artikel_kategorien.csv",
+      "mode": "builder",
+      "force_base": "dbo.tkategorieartikel",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tkategorie"],
+          "alias": "k",
+          "left_alias": "b",
+          "left_col_candidates": ["kKategorie"],
+          "right_col_candidates": ["kKategorie"]
+        }
+      ]
+    },
+
+    {
+      "id": "auftraege_kopf",
+      "group": "Aufträge",
+      "name": "Aufträge (Kopf) (Verkauf.tAuftrag)",
+      "default_filename": "auftraege_kopf.csv",
+      "mode": "builder",
+      "force_base": "Verkauf.tAuftrag",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tkunde"],
+          "alias": "k",
+          "left_alias": "b",
+          "left_col_candidates": ["kKunde"],
+          "right_col_candidates": ["kKunde"]
+        }
+      ]
+    },
+
+    {
+      "id": "auftraege_positionen",
+      "group": "Aufträge",
+      "name": "Aufträge (Positionen) (Verkauf.tAuftragPosition)",
+      "default_filename": "auftraege_positionen.csv",
+      "mode": "builder",
+      "force_base": "Verkauf.tAuftragPosition",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tAuftrag"],
+          "alias": "ah",
+          "left_alias": "b",
+          "left_col_candidates": ["kAuftrag"],
+          "right_col_candidates": ["kAuftrag"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        }
+      ]
+    },
+
+    {
+      "id": "auftraege_mit_rechnung",
+      "group": "Aufträge",
+      "name": "Aufträge ↔ Rechnungen (Verkauf.tAuftragRechnung)",
+      "default_filename": "auftraege_rechnungen.csv",
+      "mode": "builder",
+      "force_base": "Verkauf.tAuftragRechnung",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tAuftrag"],
+          "alias": "o",
+          "left_alias": "b",
+          "left_col_candidates": ["kAuftrag"],
+          "right_col_candidates": ["kAuftrag"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tRechnung"],
+          "alias": "r",
+          "left_alias": "b",
+          "left_col_candidates": ["kRechnung"],
+          "right_col_candidates": ["kRechnung"]
+        }
+      ]
+    },
+
+    {
+      "id": "rechnungen_kopf",
+      "group": "Rechnungen",
+      "name": "Rechnungen (Kopf) (Rechnung.tRechnung)",
+      "default_filename": "rechnungen_kopf.csv",
+      "mode": "builder",
+      "force_base": "Rechnung.tRechnung",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tRechnungEckdaten"],
+          "alias": "re",
+          "left_alias": "b",
+          "left_col_candidates": ["kRechnung"],
+          "right_col_candidates": ["kRechnung"]
+        }
+      ]
+    },
+
+    {
+      "id": "rechnungen_positionen",
+      "group": "Rechnungen",
+      "name": "Rechnungen (Positionen) (Rechnung.tRechnungPosition)",
+      "default_filename": "rechnungen_positionen.csv",
+      "mode": "builder",
+      "force_base": "Rechnung.tRechnungPosition",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tRechnung"],
+          "alias": "r",
+          "left_alias": "b",
+          "left_col_candidates": ["kRechnung"],
+          "right_col_candidates": ["kRechnung"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        }
+      ]
+    },
+
+    {
+      "id": "lieferantenartikel",
+      "group": "Lieferanten",
+      "name": "Lieferantenartikel (dbo.tliefartikel)",
+      "default_filename": "lieferantenartikel.csv",
+      "mode": "builder",
+      "force_base": "dbo.tliefartikel",
+      "default_joins": [
+        {
+          "type": "LEFT",
+          "table_candidates": ["tArtikel"],
+          "alias": "a",
+          "left_alias": "b",
+          "left_col_candidates": ["kArtikel"],
+          "right_col_candidates": ["kArtikel"]
+        },
+        {
+          "type": "LEFT",
+          "table_candidates": ["tlieferant"],
+          "alias": "l",
+          "left_alias": "b",
+          "left_col_candidates": ["kLieferant"],
+          "right_col_candidates": ["kLieferant"]
+        }
+      ]
+    }
+  ]
+}
